@@ -3,6 +3,7 @@ import {
   Button,
   Col,
   Form,
+  Modal,
   OverlayTrigger,
   Row,
   Table,
@@ -10,9 +11,14 @@ import {
 } from 'react-bootstrap';
 import { FaPlus, FaTrash } from 'react-icons/fa';
 import { FaMagnifyingGlass } from 'react-icons/fa6';
+import Search from '../components/Search';
 
 const InstituicaoEnsino = () => {
   const [instituicoesEnsino, setInstituicoesEnsino] = useState([]);
+
+  const [show, setShow] = useState(false);
+
+  const handleShow = () => setShow(!show);
 
   const listarInstituicoesEnsino = () => {
     console.log('Listando as IEs');
@@ -125,7 +131,7 @@ const InstituicaoEnsino = () => {
             placement="top"
             overlay={<Tooltip>Adicionar</Tooltip>}
           >
-            <Button onClick={handleClickAdicionarIE}>
+            <Button type="button" onClick={handleShow}>
               <FaPlus />
             </Button>
           </OverlayTrigger>
@@ -136,7 +142,7 @@ const InstituicaoEnsino = () => {
         <thead>
           <tr>
             <th>#</th>
-            <th>Nome</th>
+            <th>Code</th>
           </tr>
         </thead>
         <tbody>
@@ -164,6 +170,23 @@ const InstituicaoEnsino = () => {
           })}
         </tbody>
       </Table>
+
+      <Modal show={show} onHide={handleShow}>
+        <Modal.Header closeButton>
+          <Modal.Title>Modal heading</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          <Search></Search>
+        </Modal.Body>
+        <Modal.Footer>
+          <Button variant="secondary" onClick={handleShow}>
+            Close
+          </Button>
+          <Button variant="primary" onClick={handleClickAdicionarIE}>
+            Save Changes
+          </Button>
+        </Modal.Footer>
+      </Modal>
     </>
   );
 };
