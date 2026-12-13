@@ -1,7 +1,9 @@
 import { Button, Card, Col, Container, Row } from 'react-bootstrap';
+import { useNavigate } from 'react-router-dom';
 import Carrossel from '../components/Carrossel';
 
 const Home = () => {
+  const navigate = useNavigate();
   let itensCarrossel = [
     {
       srcImagem:
@@ -20,6 +22,7 @@ const Home = () => {
   return (
     <>
       {/* Carrossel */}
+      {/* renderiza o carrossel passando o array de slides via prop*/}
       <Carrossel itensCarrossel={itensCarrossel}></Carrossel>
       {/* Cards */}
       <Container className="mt-2">
@@ -31,12 +34,11 @@ const Home = () => {
                 src="https://images.unsplash.com/photo-1588072432836-e10032774350?q=80&w=1172&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
               />
               <Card.Body>
-                <Card.Title>Card Title</Card.Title>
+                <Card.Title>Educação Básica</Card.Title>
                 <Card.Text>
-                  Some quick example text to build on the card title and make up
-                  the bulk of the card's content.
+                  Acompanhe dados de escolas, turmas e matrículas da educação básica na rede de ensino.
                 </Card.Text>
-                <Button variant="primary">Go somewhere</Button>
+                <Button variant="primary">Ver instituições</Button>
               </Card.Body>
             </Card>
           </Col>
@@ -48,12 +50,11 @@ const Home = () => {
                 src="https://images.unsplash.com/photo-1778489769184-45868633c527?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
               />
               <Card.Body>
-                <Card.Title>Card Title</Card.Title>
+                <Card.Title>Laboratórios e Prática Pedagógica</Card.Title>
                 <Card.Text>
-                  Some quick example text to build on the card title and make up
-                  the bulk of the card's content.
+                  Conheça os espaços de aprendizagem, recursos tecnológicos e o acompanhamento docente nas escolas.
                 </Card.Text>
-                <Button variant="primary">Go somewhere</Button>
+                <Button variant="primary">Explorar dados</Button>
               </Card.Body>
             </Card>
           </Col>
@@ -65,12 +66,11 @@ const Home = () => {
                 src="https://plus.unsplash.com/premium_photo-1661688307556-61310f23a42c?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
               />
               <Card.Body>
-                <Card.Title>Card Title</Card.Title>
+                <Card.Title>Indicadores e Dados do Censo</Card.Title>
                 <Card.Text>
-                  Some quick example text to build on the card title and make up
-                  the bulk of the card's content.
+                  Consulte informações por UF, município e ano do censo para apoiar análises e cadastros.
                 </Card.Text>
-                <Button variant="primary">Go somewhere</Button>
+                <Button variant="primary" onClick={() => navigate('/instituicoesensino?page=2')} > Pesquisar censo </Button>
               </Card.Body>
             </Card>
           </Col>
