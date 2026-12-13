@@ -1,6 +1,7 @@
 import { Carousel } from 'react-bootstrap';
 import './Carrossel.css';
 
+// Recebe a lista de slides e renderiza cada item no carrossel
 const Carrossel = ({ itensCarrossel }) => {
   return (
     <Carousel>

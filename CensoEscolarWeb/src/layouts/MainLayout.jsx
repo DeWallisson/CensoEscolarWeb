@@ -3,6 +3,7 @@ import Footer from '../components/Footer';
 import Header from '../components/Header';
 import { Container } from 'react-bootstrap';
 
+// Define o esqueleto visual das páginas
 const MainLayout = () => {
   return (
     <>
